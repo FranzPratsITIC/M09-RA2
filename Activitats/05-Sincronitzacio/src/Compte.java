@@ -6,7 +6,7 @@ public class Compte {
         this.saldo = 0.0f;
     }
 
-    public static Compte getInstancia() {
+    public static synchronized Compte getInstancia() {
         if (instancia == null) {
             instancia = new Compte();
         }

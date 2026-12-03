@@ -18,5 +18,20 @@ public class Soci extends Thread {
 
     @Override
     public void run() {
+        for (int mes = 0; mes < maxAnys * 12; mes++) {
+            synchronized (compte) {
+                if (mes % 2 == 0) {
+                    compte.setSaldo(compte.getSaldo() + aportacio);
+                } else {
+                    compte.setSaldo(compte.getSaldo() - aportacio);
+                }
+            }
+            try {
+                Thread.sleep(rnd.nextInt(esperaMax + 1));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
     }
 }
