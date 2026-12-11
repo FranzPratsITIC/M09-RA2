@@ -11,7 +11,6 @@ public class Taula {
         for (int i = 0; i < numFilosofs; i++) {
             comensals[i] = new Filosof("fil" + i);
             comensals[i].setForquillaEsquerra(forquilles[i]);
-            // La dreta és l'esquerra del següent (taula rodona)
             comensals[i].setForquillaDreta(forquilles[(i + 1) % numFilosofs]);
         }
     }

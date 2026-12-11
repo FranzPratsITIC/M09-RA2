@@ -1,6 +1,6 @@
 public class Forquilla {
     private int numero;
-    private boolean enUs; // true si algun filòsof la té agafada
+    private boolean enUs;
 
     public Forquilla(int numero) {
         this.numero = numero;

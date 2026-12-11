@@ -20,26 +20,37 @@ public class Filosof extends Thread {
     }
 
     public void menjar() throws InterruptedException {
-        // TODO: si no pot menjar, deixar l'esquerra, comptar la gana i reintentar
-        if (!forquillaEsquerra.isEnUs()) {
-            forquillaEsquerra.setEnUs(true);
-            escriu("agafa la forquilla esquerra " + forquillaEsquerra.getNumero());
+        while (true) {
+            if (!forquillaEsquerra.isEnUs()) {
+                forquillaEsquerra.setEnUs(true);
+                escriu("agafa la forquilla esquerra " + forquillaEsquerra.getNumero());
 
-            if (!forquillaDreta.isEnUs()) {
-                forquillaDreta.setEnUs(true);
-                escriu("agafa la forquilla dreta " + forquillaDreta.getNumero());
-                escriu("menja");
-                Thread.sleep(1000 + random.nextInt(1001));
-                escriu("ha acabat de menjar");
-                forquillaDreta.setEnUs(false);
+                if (!forquillaDreta.isEnUs()) {
+                    forquillaDreta.setEnUs(true);
+                    escriu("agafa la forquilla dreta " + forquillaDreta.getNumero());
+                    break;
+                }
+
+                forquillaEsquerra.setEnUs(false);
+                escriu("deixa l'esquerra(" + forquillaEsquerra.getNumero()
+                        + ") i espera (dreta ocupada)");
             }
-            forquillaEsquerra.setEnUs(false);
+            Thread.sleep(500 + random.nextInt(501));
+            gana++;
+            escriu("gana=" + gana);
         }
+
+        escriu("menja");
+        Thread.sleep(1000 + random.nextInt(1001));
+        escriu("ha acabat de menjar");
+        gana = 0;
+        forquillaEsquerra.setEnUs(false);
+        forquillaDreta.setEnUs(false);
     }
 
     public void pensar() throws InterruptedException {
         escriu("pensant");
-        Thread.sleep(1000 + random.nextInt(1001)); // 1 - 2 s
+        Thread.sleep(1000 + random.nextInt(1001));
     }
 
     @Override
